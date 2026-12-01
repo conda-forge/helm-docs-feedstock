@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: helm-docs
-  version: 1.14.2
+  version: "1.15.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,11 +10,11 @@ package:
 
 source:
   url: https://github.com/norwoodj/${{ name }}/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 88d1b3401220b2032cd27974264d2dc0da8f9e7b67a8a929a0848505c4e4a0ae
+  sha256: d216f2d69e24a761864149e55772f6aecfee4038aa8fa155c42aac19d9ce2ad1
   target_directory: src
 
 build:
-  number: 1
+  number: 0
   script:
     - cd src
     - if: unix
