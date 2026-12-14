@@ -21,7 +21,8 @@ build:
       then: go build -v -ldflags "-w -s -X main.version=${{ version }}" -o "$PREFIX/bin/helm-docs" ./cmd/helm-docs
     - if: win
       then: go build -v -ldflags "-w -s -X main.version=${{ version }}" -o "%LIBRARY_BIN%\helm-docs.exe" ./cmd/helm-docs
-    - go-licenses save ./cmd/helm-docs --save_path ../library_licenses
+    # go-licenses cannot classify Chroma's combined license. Bundle its COPYING separately.
+    - go-licenses save ./cmd/helm-docs --save_path ../library_licenses --ignore github.com/alecthomas/chroma/v3
 
 requirements:
   build:
@@ -42,6 +43,8 @@ about:
   license: GPL-3.0-only
   license_file:
     - src/LICENSE
+    # https://github.com/alecthomas/chroma/blob/v3.1.0/COPYING
+    - chroma-COPYING
     - library_licenses/
   summary: A tool for automatically generating markdown documentation for helm charts
 
