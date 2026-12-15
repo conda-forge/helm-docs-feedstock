@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: helm-docs
-  version: "1.15.0"
+  version: "1.15.1"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://github.com/norwoodj/${{ name }}/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: d216f2d69e24a761864149e55772f6aecfee4038aa8fa155c42aac19d9ce2ad1
+  sha256: 6d4c8ded5f0f51cbbbf0bc087731940204e1a0fae775730c35da33aca691f83c
   target_directory: src
 
 build:
@@ -21,7 +21,8 @@ build:
       then: go build -v -ldflags "-w -s -X main.version=${{ version }}" -o "$PREFIX/bin/helm-docs" ./cmd/helm-docs
     - if: win
       then: go build -v -ldflags "-w -s -X main.version=${{ version }}" -o "%LIBRARY_BIN%\helm-docs.exe" ./cmd/helm-docs
-    - go-licenses save ./cmd/helm-docs --save_path ../library_licenses
+    # go-licenses cannot classify Chroma's combined license. Bundle its COPYING separately.
+    - go-licenses save ./cmd/helm-docs --save_path ../library_licenses --ignore github.com/alecthomas/chroma/v3
 
 requirements:
   build:
@@ -42,6 +43,8 @@ about:
   license: GPL-3.0-only
   license_file:
     - src/LICENSE
+    # https://github.com/alecthomas/chroma/blob/v3.1.0/COPYING
+    - chroma-COPYING
     - library_licenses/
   summary: A tool for automatically generating markdown documentation for helm charts
 
